@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentCore MSP - Agentic AI Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/shared-data.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .agent-card {
+            transition: all 0.3s ease;
+        }
+        .agent-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <span class="text-2xl">🤖</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">AgentCore MSP</h1>
+                        <p class="text-sm opacity-90">Agentic AI-Driven Command Center</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="text-sm opacity-90">Demo Environment</p>
+                        <p class="text-xs opacity-75" id="currentTime"></p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <a href="mgi-dashboard.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            MGI Platform
+                        </a>
+                        <button id="loginBtn" class="bg-white text-purple-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold mb-6 text-center">Login to AgentCore MSP</h2>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                    <input type="email" id="email" value="admin@agentcore.com" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <input type="password" id="password" value="admin123"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500">
+                </div>
+                <button type="submit" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors">
+                    Sign In
+                </button>
+            </form>
+            <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+                <p class="text-sm text-blue-800 font-semibold">Demo Credentials:</p>
+                <p class="text-xs text-blue-700">Email: admin@agentcore.com</p>
+                <p class="text-xs text-blue-700">Password: admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8" id="mainContent" style="display: none;">
+        <!-- Dashboard Overview -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">AI Command Center</h2>
+            <p class="text-gray-600">Real-time insights from autonomous AI agents</p>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Total Clients</p>
+                        <p class="text-2xl font-bold text-gray-900" id="totalClients">-</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <span class="text-2xl">👥</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Monthly Revenue</p>
+                        <p class="text-2xl font-bold text-gray-900" id="monthlyRevenue">-</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <span class="text-2xl">💰</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Profit Margin</p>
+                        <p class="text-2xl font-bold text-gray-900" id="profitMargin">-</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <span class="text-2xl">📈</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">At Risk Clients</p>
+                        <p class="text-2xl font-bold text-red-600" id="atRiskClients">-</p>
+                    </div>
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                        <span class="text-2xl">⚠️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Agents Status -->
+        <div class="mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">AI Agents Status</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="agentsGrid">
+                <!-- Agents will be populated here -->
+            </div>
+        </div>
+
+        <!-- Recent Insights -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Recent AI Insights</h3>
+                <div id="insightsList" class="space-y-3">
+                    <!-- Insights will be populated here -->
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">System Status</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Server Status</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">
+                            <span class="pulse-dot inline-block w-2 h-2 bg-green-500 rounded-full mr-1"></span>
+                            Online
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">AI Agents</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold" id="agentStatus">
+                            6/6 Active
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Integrations</span>
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold">
+                            4 Connected
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Last Update</span>
+                        <span class="text-xs text-gray-500" id="lastUpdate">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let authToken = null;
+        let dashboardData = null;
+
+        // Update current time
+        function updateTime() {
+            document.getElementById('currentTime').textContent = new Date().toLocaleString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Login functionality
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    authToken = data.token;
+                    document.getElementById('loginModal').classList.add('hidden');
+                    document.getElementById('loginModal').classList.remove('flex');
+                    document.getElementById('mainContent').style.display = 'block';
+                    document.getElementById('loginBtn').textContent = `Welcome, ${data.user.name}`;
+                    
+                    // Load dashboard data
+                    loadDashboard();
+                    
+                    // Set up periodic updates
+                    setInterval(loadDashboard, 30000); // Update every 30 seconds
+                    setInterval(loadAgentsStatus, 60000); // Update agents every 60 seconds
+                } else {
+                    alert('Login failed: ' + (data.error || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('Login error: ' + error.message);
+            }
+        });
+
+        // Load dashboard data
+        async function loadDashboard() {
+            if (!authToken) return;
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/dashboard/overview', {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                
+                if (response.ok) {
+                    dashboardData = await response.json();
+                    updateDashboard();
+                }
+            } catch (error) {
+                console.error('Dashboard load error:', error);
+            }
+        }
+
+        // Update dashboard UI
+        function updateDashboard() {
+            // Use shared data service
+            if (window.mgiData) {
+                const kpis = window.mgiData.getKPIs();
+                const data = window.mgiData.getAllData();
+                
+                // Update metrics with real data
+                document.getElementById('totalClients').textContent = kpis.totalClients;
+                document.getElementById('monthlyRevenue').textContent = '$' + kpis.monthlyRevenue.toLocaleString();
+                document.getElementById('profitMargin').textContent = kpis.profitMargin.toFixed(1) + '%';
+                document.getElementById('atRiskClients').textContent = kpis.atRiskClients;
+                document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+                
+                // Update agents
+                updateAgentsGrid();
+                
+                // Update insights with real client data
+                updateInsightsList(data);
+            } else if (dashboardData) {
+                // Fallback to API data
+                document.getElementById('totalClients').textContent = dashboardData.clients?.total || 0;
+                document.getElementById('monthlyRevenue').textContent = '$' + (dashboardData.revenue?.monthly || 0).toLocaleString();
+                document.getElementById('profitMargin').textContent = (dashboardData.revenue?.margin || 0).toFixed(1) + '%';
+                document.getElementById('atRiskClients').textContent = dashboardData.clients?.highRisk || 0;
+                document.getElementById('lastUpdate').textContent = new Date(dashboardData.lastUpdated).toLocaleTimeString();
+                
+                updateAgentsGrid();
+                updateInsightsList();
+            }
+        }
+
+        // Update agents grid
+        function updateAgentsGrid() {
+            const agentsGrid = document.getElementById('agentsGrid');
+            const agents = [
+                { name: 'Profitability Agent', icon: '💰', status: 'active', description: 'Analyzing client profitability and margin trends' },
+                { name: 'Compliance Agent', icon: '📋', status: 'active', description: 'Monitoring contract compliance and SLA violations' },
+                { name: 'Churn Prediction', icon: '🔮', status: 'active', description: 'Predicting client churn risk and retention strategies' },
+                { name: 'Budget Optimization', icon: '💡', status: 'active', description: 'Optimizing IT budgets and identifying cost savings' },
+                { name: 'Sales Intelligence', icon: '📈', status: 'active', description: 'Analyzing sales opportunities and strategies' },
+                { name: 'Predictive Maintenance', icon: '🔧', status: 'active', description: 'Anticipating infrastructure failures and maintenance' }
+            ];
+            
+            agentsGrid.innerHTML = agents.map(agent => `
+                <div class="agent-card bg-white rounded-lg shadow-md p-4 border-l-4 border-green-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-2xl">${agent.icon}</span>
+                            <span class="font-semibold text-gray-800">${agent.name}</span>
+                        </div>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">
+                            <span class="pulse-dot inline-block w-2 h-2 bg-green-500 rounded-full mr-1"></span>
+                            ${agent.status}
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-600">${agent.description}</p>
+                </div>
+            `).join('');
+        }
+
+        // Update insights list
+        function updateInsightsList(data = null) {
+            const insightsList = document.getElementById('insightsList');
+            
+            // Generate insights from real data
+            const insights = [];
+            
+            if (data && window.mgiData) {
+                const highRiskClients = window.mgiData.getHighRiskClients();
+                const costOps = window.mgiData.getCostOptimization();
+                
+                // Add churn insights
+                highRiskClients.forEach(client => {
+                    insights.push({
+                        title: `High Churn Risk: ${client.name}`,
+                        agent_name: 'Churn Prediction Agent',
+                        category: 'Client Risk',
+                        priority: 'critical',
+                        created_at: new Date(Date.now() - Math.random() * 86400000).toISOString()
+                    });
+                });
+                
+                // Add cost optimization insights
+                costOps.slice(0, 2).forEach(opp => {
+                    insights.push({
+                        title: `Cost Savings Opportunity: ${opp.title}`,
+                        agent_name: 'Budget Optimization Agent',
+                        category: 'Cost Optimization',
+                        priority: 'high',
+                        created_at: new Date(Date.now() - Math.random() * 86400000).toISOString()
+                    });
+                });
+                
+                // Add revenue insights
+                insights.push({
+                    title: 'Revenue Growth Trend Detected',
+                    agent_name: 'Profitability Agent',
+                    category: 'Financial Analysis',
+                    priority: 'medium',
+                    created_at: new Date(Date.now() - Math.random() * 86400000).toISOString()
+                });
+            }
+            
+            if (insights.length === 0) {
+                insightsList.innerHTML = '<p class="text-gray-500 text-sm">No recent insights available</p>';
+                return;
+            }
+            
+            const priorityColors = {
+                critical: 'bg-red-100 text-red-800',
+                high: 'bg-orange-100 text-orange-800',
+                medium: 'bg-yellow-100 text-yellow-800',
+                low: 'bg-green-100 text-green-800'
+            };
+            
+            insightsList.innerHTML = insights.slice(0, 5).map(insight => `
+                <div class="border-l-4 border-blue-500 pl-4 py-2">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-semibold text-gray-800">${insight.title}</span>
+                        <span class="px-2 py-1 rounded-full text-xs font-semibold ${priorityColors[insight.priority] || 'bg-gray-100 text-gray-800'}">
+                            ${insight.priority}
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-1">${insight.agent_name} • ${insight.category}</p>
+                    <p class="text-xs text-gray-500">${new Date(insight.created_at).toLocaleString()}</p>
+                </div>
+            `).join('');
+        }
+
+        // Load agents status
+        async function loadAgentsStatus() {
+            if (!authToken) return;
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/agents/status', {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const activeCount = Object.values(data.agents).filter(status => 
+                        status.status === 'active' || status.status === 'unknown'
+                    ).length;
+                    document.getElementById('agentStatus').textContent = `${activeCount}/6 Active`;
+                }
+            } catch (error) {
+                console.error('Agents status error:', error);
+            }
+        }
+
+        // Initialize shared data and show login modal
+        setTimeout(() => {
+            // Load shared data immediately for demo
+            if (window.mgiData) {
+                updateDashboard();
+            }
+            
+            if (!authToken) {
+                document.getElementById('loginModal').classList.remove('hidden');
+                document.getElementById('loginModal').classList.add('flex');
+            }
+        }, 1000);
+        
+        // Listen for data updates from shared service
+        window.addEventListener('mgiDataUpdated', () => {
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
