@@ -1,0 +1,68 @@
+/* Enhanced Line Chart - Clean Facebook Style */
+.enhanced-line-chart-container {
+  background: white;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e4e6eb;
+}
+
+/* Simple Header */
+.chart-header-simple {
+  margin-bottom: 0.75rem;
+}
+
+.chart-header-simple h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #050505;
+  margin: 0;
+}
+
+/* Simple Legend */
+.chart-legend-simple {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.legend-item-simple {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: #65676b;
+}
+
+.legend-circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend-circle.blue {
+  background: #1877f2;
+}
+
+.legend-circle.green {
+  background: #22c55e;
+}
+
+.enhanced-line-chart-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .enhanced-line-chart-container {
+    padding: 0.75rem;
+  }
+
+  .chart-legend-simple {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}

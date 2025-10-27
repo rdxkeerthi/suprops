@@ -1,0 +1,275 @@
+/* Compact Dashboard */
+.compact-dashboard {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 0.75rem;
+}
+
+/* Header */
+.compact-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.compact-header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* KPI Row */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.kpi-box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  color: white;
+  text-align: center;
+}
+
+.kpi-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.kpi-label {
+  font-size: 0.7rem;
+  opacity: 0.9;
+}
+
+/* Charts Grid */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.chart-box {
+  background: white;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.chart-box.wide {
+  grid-column: span 3;
+}
+
+/* Table Section */
+.table-section {
+  background: white;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.table-section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 0.75rem 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.compact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.compact-table thead {
+  position: sticky;
+  top: 0;
+  background: #f8fafc;
+  z-index: 10;
+}
+
+.compact-table th {
+  padding: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.compact-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.compact-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.company-name {
+  font-weight: 600;
+  color: #1e293b;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badges */
+.badge {
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge.margin.high {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.margin.med {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.margin.low {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge.status.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.status.warning {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge.churn.critical {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge.churn.high {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.badge.churn.med {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.churn.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.risk.critical {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge.risk.high {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.badge.risk.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.risk.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-size: 1.25rem;
+  color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .charts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .chart-box.wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .compact-dashboard {
+    padding: 0.5rem;
+  }
+  
+  .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-box.wide {
+    grid-column: span 1;
+  }
+  
+  .compact-table {
+    font-size: 0.65rem;
+  }
+  
+  .compact-table th,
+  .compact-table td {
+    padding: 0.35rem;
+  }
+}

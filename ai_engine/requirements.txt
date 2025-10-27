@@ -1,0 +1,15 @@
+# AI Engine Dependencies - CUSTOM ALGORITHMS ONLY
+# No pre-trained models, built from scratch
+
+# Data Processing & Math
+numpy==1.26.2
+pandas==2.1.4
+scikit-learn==1.3.2
+
+# FastAPI for API endpoints
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.3
+
+# Utilities
+python-dotenv==1.0.0

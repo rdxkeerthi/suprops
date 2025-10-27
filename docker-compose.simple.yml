@@ -1,0 +1,68 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: intellicore-postgres
+    environment:
+      POSTGRES_DB: agentcore_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - intellicore-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: intellicore-redis
+    command: redis-server --requirepass redis_dev_password
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - intellicore-network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: intellicore-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres_dev_password@postgres:5432/agentcore_dev
+      - REDIS_URL=redis://:redis_dev_password@redis:6379/0
+      - ENVIRONMENT=development
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - intellicore-network
+    restart: unless-stopped
+
+  # IntelliCore Analytics Engine
+  ai-engine:
+    build:
+      context: ./ai_engine
+      dockerfile: Dockerfile
+    container_name: intellicore-ai-engine
+    ports:
+      - "8001:8001"
+    environment:
+      - ENVIRONMENT=development
+    networks:
+      - intellicore-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  intellicore-network:
+    driver: bridge
